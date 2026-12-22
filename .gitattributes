@@ -1,0 +1,7 @@
+* text=auto
+*.cmd text eol=crlf
+*.cpp text eol=lf
+*.hpp text eol=lf
+*.py text eol=lf
+*.yml text eol=lf
+*.png binary

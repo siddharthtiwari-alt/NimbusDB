@@ -1,0 +1,22 @@
+build/
+__pycache__/
+*.pyc
+.vs/
+*.wal
+*.raft
+
+*.raft.lock
+*.raft.stage
+
+# Local development and export artifacts
+.env
+.env.*
+*.log
+*.zip
+*.exe
+*.o
+.venv/
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

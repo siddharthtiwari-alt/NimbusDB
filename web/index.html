@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NimbusDB · Cluster monitor</title><link rel="stylesheet" href="/style.css"><script defer src="/app.js"></script></head>
+<body><header><div class="wrap bar"><strong><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path fill="#56e2bf" d="M2 9 16 1 30 9 16 17Z M2 13 16 21 30 13V18L16 26 2 18Z"/><path fill="#46a995" d="M2 21 16 29 30 21V24L16 32 2 24Z"/></svg>NimbusDB</strong><span class="sub">/ &nbsp; Cluster monitor</span><span id="live" role="status">Connecting</span></div></header>
+<main class="wrap">
+<div class="bar title"><div><small>LOCAL CLUSTER &nbsp; / &nbsp; RAFT</small><h1>Performance overview</h1></div><a href="/runs.csv" download="nimbus-runs.csv">↓ &nbsp; Export CSV</a></div>
+<section class="bar tools"><div><b>Write stress test</b><p id="progress">One shared counter · INCR</p></div>
+<label>Clients<select id="clients"><option>1</option><option selected>4</option><option>8</option><option>16</option></select></label>
+<label>Duration<select id="duration"><option value="10">10 sec</option><option value="30" selected>30 sec</option><option value="60">60 sec</option></select></label>
+<button id="action" disabled>Start test</button></section>
+<p id="message" role="status"></p>
+<div id="cards"></div>
+<div class="grid">
+<section><div class="bar"><b>Write throughput</b><small>OPS/S · 60 S</small></div><canvas id="rate" aria-label="Successful writes per second"></canvas></section>
+<section><div class="bar"><b>Response latency</b><small class="legend">P50　<span>P95</span>　<em>P99</em> · MS</small></div><canvas id="latency" aria-label="Per-second latency percentiles in milliseconds"></canvas></section>
+</div>
+<div class="grid lower"><section><div class="bar"><b>Raft replicas</b><small id="health"></small></div>
+<div class="scroll"><table><thead><tr><th>Node</th><th>Role</th><th>Term</th><th>Commit</th><th>Applied</th><th>Busy</th><th>Queue</th></tr></thead><tbody id="nodes"></tbody></table></div></section>
+<section><b>Activity</b><div id="events"></div></section></div>
+<section><div class="bar"><b>Run history</b><small>LAST 50 RUNS</small></div><div class="scroll"><table><thead><tr><th>Run</th><th>Clients</th><th>Time</th><th>Writes</th><th>Errors</th><th>Ops/s</th><th>P50 ms</th><th>P95 ms</th><th>P99 ms</th><th>Consistency</th></tr></thead><tbody id="runs"></tbody></table></div><p id="empty">Completed tests will appear here.</p></section>
+<footer>Cards show the current or last run. Charts reset on each run and show one-second windows. Only successful writes contribute to percentiles. Monitoring probes share the worker pool.</footer>
+</main></body></html>
